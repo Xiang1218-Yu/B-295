@@ -1,0 +1,10 @@
+-- 修复 PostgreSQL 权限问题
+-- 授予 postgres 用户对 miniblend 数据库的所有权限
+
+-- 连接到 miniblend 数据库后执行
+GRANT ALL PRIVILEGES ON DATABASE miniblend TO postgres;
+GRANT ALL PRIVILEGES ON SCHEMA public TO postgres;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO postgres;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO postgres;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO postgres;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO postgres;

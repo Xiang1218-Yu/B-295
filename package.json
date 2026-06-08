@@ -1,0 +1,28 @@
+{
+  "name": "mini-blender",
+  "version": "1.0.0",
+  "description": "Mini Blender - 3D Geometry Editor",
+  "scripts": {
+    "start": "docker-compose up",
+    "start:build": "docker-compose up --build",
+    "start:detach": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "stop:all": "docker-compose down -v",
+    "logs": "docker-compose logs -f",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "db:create": "psql postgres -c \"CREATE DATABASE miniblend;\" 2>/dev/null || echo '数据库可能已存在'",
+    "db:setup": "npm run db:create && cd backend && npx prisma db push && npx prisma generate",
+    "db:push": "cd backend && npx prisma db push",
+    "db:generate": "cd backend && npx prisma generate",
+    "db:seed": "cd backend && npm run seed",
+    "db:studio": "cd backend && npx prisma studio",
+    "db:reset": "cd backend && npx prisma db push && npm run seed",
+    "db:reset:force": "cd backend && npx prisma db push --force-reset && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
